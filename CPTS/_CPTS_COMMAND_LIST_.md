@@ -24,6 +24,15 @@
 - **Firewall and IDS/IPS Evasion** : `sudo nmap 10.129.2.28 -p 21,22,25 -sS -Pn -n --disable-arp-ping --packet-trace` , `sudo nmap 10.129.2.28 -p 21,22,25 -sA -Pn -n --disable-arp-ping --packet-trace` , `sudo nmap 10.129.2.28 -p 80 -sS -Pn -n --disable-arp-ping --packet-trace -D RND:5` , `sudo nmap 10.129.2.28 -n -Pn -p445 -O` , `sudo nmap 10.129.2.28 -n -Pn -p 445 -O -S 10.129.2.200 -e tun0` , `sudo nmap 10.129.2.28 -p50000 -sS -Pn -n --disable-arp-ping --packet-trace` , `sudo nmap 10.129.2.28 -p50000 -sS -Pn -n --disable-arp-ping --packet-trace --source-port 53` , `ncat -nv --source-port 53 10.129.2.28 50000`
 
 
+
+# Getting Started
+
+- **Basic Tools:** SSH, Netcat, Tmux, Vim
+- **Service Scanning:** Nmap : `nmap -sV -sC -p- 10.129.42.253`, `locate scripts/citrix`, `nmap --script <script name> -p<port> <host>`, `nc -nv 10.129.42.253 21`, `nmap -sC -sV -p21 10.129.42.253`, `ftp -p 10.129.42.253`, `nmap --script smb-os-discovery.nse -p445 10.10.10.40`, `nmap -A -p445 10.129.42.253`, `smbclient -N -L \\\\10.129.42.253`, `smbclient \\\\10.129.42.253\\users`, `smbclient -U bob \\\\10.129.42.253\\users`, `snmpwalk -v 2c -c public 10.129.42.253 1.3.6.1.2.1.1.5.0`, `snmpwalk -v 2c -c private  10.129.42.253`, `onesixtyone -c dict.txt 10.129.42.254`
+- **Web Enumeration:** Gobuster: `gobuster dir -u http://10.10.10.121/ -w /usr/share/seclists/Discovery/Web-Content/common.txt`, `git clone https://github.com/danielmiessler/SecLists`, `gobuster dns -d inlanefreight.com -w /usr/share/SecLists/Discovery/DNS/namelist.txt`, Banner Grabbing:`curl -IL https://www.inlanefreight.com`, `whatweb 10.10.10.121`, `whatweb --no-errors 10.10.10.0/24`, Certificates, robots.txt, source code
+- **Public Exploits:** 
+
+
 # Windows Privilege Escalation
 
 #### Situational Awareness
